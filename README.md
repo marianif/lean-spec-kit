@@ -2,6 +2,7 @@
 
 [![Release](https://img.shields.io/github/v/release/marianif/lean-spec-kit)](https://github.com/marianif/lean-spec-kit/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![skills.sh](https://skills.sh/b/marianif/lean-spec-kit)](https://skills.sh/marianif/lean-spec-kit)
 
 **Lean spec-driven development for coding agents: `docs/` is truth, `specs/` is work.**
 
