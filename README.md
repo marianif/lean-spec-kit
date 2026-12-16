@@ -66,8 +66,8 @@ Just ask in your own words, for example:
   findings appended.
 - "Close the spec and fold back" — updates the owning docs, sets the spec
   `verified`, updates index and coverage map.
-- "Audit docs and specs" — finds drift, coverage gaps, duplicated facts, multiple
-  active specs, edits to frozen specs.
+- "Audit docs and specs" — runs `scripts/spec-audit.mjs` for index, statuses,
+  frozen specs and links, then reviews drift, coverage gaps and duplicated facts.
 
 ## What's in the repo
 
@@ -83,6 +83,10 @@ skills/lean-spec-kit/         the skill (canonical installable folder)
   references/
     workflow.md               lifecycle, fold-back checklist, commits, edge cases
     example.md                a complete slice from pending row to verified
+  templates/ci/
+    spec-audit.yml            GitHub Actions workflow for the audit
+  scripts/
+    spec-audit.mjs            zero-dependency audit: index, statuses, frozen specs, links
 .claude-plugin/
   plugin.json                 Claude Code plugin manifest
   marketplace.json            self-hosted marketplace entry

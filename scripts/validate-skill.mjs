@@ -60,6 +60,8 @@ const required = [
   "skills/lean-spec-kit/templates/specs/README.md",
   "skills/lean-spec-kit/templates/specs/TEMPLATE.md",
   "skills/lean-spec-kit/templates/AGENTS.snippet.md",
+  "skills/lean-spec-kit/templates/ci/spec-audit.yml",
+  "skills/lean-spec-kit/scripts/spec-audit.mjs",
   "skills/lean-spec-kit/references/workflow.md",
   "skills/lean-spec-kit/references/example.md",
 ];

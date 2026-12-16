@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-16
+
+### Added
+
+- `scripts/spec-audit.mjs`: zero-dependency audit for index/files agreement, one
+  active spec, pending rows, `Covers` and coverage-map references, frozen
+  verified/dropped specs via git history, reading table and local links.
+- `templates/ci/spec-audit.yml`: GitHub Actions workflow template for the audit.
+- Skill instructions for wiring the audit during bootstrap and running it in
+  Audit mode; workflow reference section on what it checks.
+
+### Changed
+
+- README: skills.sh badge and link.
+
 ## [1.1.0] - 2026-12-16
 
 ### Added
@@ -33,6 +48,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Release automation: version validation, changelog-driven GitHub Releases and
   release checklist.
 
-[Unreleased]: https://github.com/marianif/lean-spec-kit/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/marianif/lean-spec-kit/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/marianif/lean-spec-kit/releases/tag/v1.2.0
 [1.1.0]: https://github.com/marianif/lean-spec-kit/releases/tag/v1.1.0
 [1.0.0]: https://github.com/marianif/lean-spec-kit/releases/tag/v1.0.0

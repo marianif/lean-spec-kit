@@ -4,7 +4,7 @@ description: Lean Spec Kit — lean spec-driven development where docs are truth
 license: MIT
 metadata:
   author: marianif
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Lean Spec Kit
@@ -77,8 +77,12 @@ Set the method up in a new or existing repository.
    what the repo uses) using `templates/AGENTS.snippet.md`: the "Reading the docs"
    table and the "Spec-driven work (lean)" rules. Link, never duplicate, across
    multiple agent files.
-6. **Check the result**: every doc listed exists, links resolve, no fact appears in
-   two docs, no spec file exists for a pending row.
+6. **Wire the audit (optional, recommended).** Copy `scripts/spec-audit.mjs` from
+   this skill to the repo's `scripts/spec-audit.mjs` and
+   `templates/ci/spec-audit.yml` to `.github/workflows/spec-audit.yml`. Run
+   `node scripts/spec-audit.mjs` and fix any error before closing bootstrap.
+7. **Check the result**: every doc listed exists, links resolve, no fact appears in
+   two docs, no spec file exists for a pending row, audit passes.
 
 ## Open the next spec
 
@@ -127,19 +131,22 @@ Set the method up in a new or existing repository.
 
 ## Audit
 
-Read `specs/README.md`, every `specs/*.md` and the truth docs; report concrete
-findings with file paths:
+Start with the mechanical checks. If the repo has `scripts/spec-audit.mjs`, run
+`node scripts/spec-audit.mjs`; otherwise run this skill's copy with the repo root
+as argument: `node <this-skill>/scripts/spec-audit.mjs <repo-root> [--strict]`.
+It checks the index, statuses, one active spec, pending rows vs files, `Covers`
+docs, coverage map, frozen verified/dropped specs, the reading table and local
+links. Fix every error; handle warnings or explain why they are intentional.
 
-- more than one `approved`/`doing` spec, or a `pending` row with a file already
-  written, or a spec file missing from the index;
-- edits to a `verified`/`dropped` spec;
+Then review what a script cannot see. Read `specs/README.md`, every `specs/*.md`
+and the truth docs; report concrete findings with file paths:
+
 - durable facts in code or findings that never reached the owning doc;
 - a truth section with no spec in the coverage map (gap), or a spec whose
   `Covers` points to nothing;
 - the same fact copied into two docs, or specs restating truth instead of linking;
-- index status, coverage map and spec headers disagreeing;
-- a hard-to-reverse decision with no ADR;
-- docs that no longer match the code (drift).
+- docs that no longer match the code (drift);
+- a hard-to-reverse decision with no ADR.
 
 Propose the smallest fixes; do not rewrite history to make an audit pass.
 
@@ -150,6 +157,9 @@ Propose the smallest fixes; do not rewrite history to make an audit pass.
 - `templates/specs/README.md` — rules, index, coverage map.
 - `templates/specs/TEMPLATE.md` — the spec template.
 - `templates/AGENTS.snippet.md` — agent-file sections to paste.
+- `templates/ci/spec-audit.yml` — GitHub Actions workflow template for the audit.
+- `scripts/spec-audit.mjs` — zero-dependency mechanical audit (copy it into a
+  repo's `scripts/` or run it with the repo root as argument).
 - `references/workflow.md` — lifecycle, fold-back checklist, commit guidance and
   edge cases.
 - `references/example.md` — a complete worked slice from open to verified.

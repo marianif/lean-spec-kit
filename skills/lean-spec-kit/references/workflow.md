@@ -121,6 +121,33 @@ Not ADR-worthy: naming, file layout inside a module, a flag default, copy, the
 choice between two local implementations. Those live in the spec (or nowhere if
 ordinary).
 
+## Automated audit
+
+Copy `scripts/spec-audit.mjs` from the skill into the repo's `scripts/` and run
+`node scripts/spec-audit.mjs` (add `--strict` to fail on warnings too; `--help`
+prints usage). In CI, copy
+`templates/ci/spec-audit.yml` to `.github/workflows/spec-audit.yml`; `fetch-depth: 0`
+is required so the frozen-spec git history check can see the full log.
+
+What the script checks mechanically:
+
+- spec file naming (`NNNN-slug.md`), required headers (`Status`, `Covers`,
+  `Next step`), missing template sections, unchecked tasks in frozen specs;
+- at most one `approved`/`doing` spec; index ↔ files agreement; pending rows
+  without a file; missing files for non-pending rows; status mismatches;
+- `Covers` and coverage-map doc references exist; coverage map ids exist in the
+  index; non-pending specs absent from the coverage map (warning);
+- verified/dropped specs never edited after freezing, including uncommitted
+  edits (needs git; skipped with a warning outside a git repository);
+- the `Reading the docs` table in `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` points
+  to existing files;
+- relative Markdown links in truth docs, `specs/README.md` and spec files resolve.
+
+What only the agent review can judge: duplicated facts across docs, drift of docs
+from code, specs restating truth, coverage gaps that have no spec yet, and
+missing ADRs. The script exits 1 on errors, 0 otherwise; `--strict` makes warnings
+fail too.
+
 ## Edge cases
 
 - **A new fact appears mid-work**: append it to `Findings`; fold it into the
