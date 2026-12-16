@@ -1,0 +1,151 @@
+---
+name: lean-spec-kit
+description: Lean Spec Kit — lean spec-driven development where docs are truth and specs are work. Keeps one-fact-one-file product docs (PRODUCT.md, docs/) that describe what is true, and small vertical spec files (specs/) that record the current increment, with an explicit fold-back that turns shipped work back into updated docs. Use when the user mentions "lean spec kit", "spec kit", spec-driven development, "docs as truth", or wants to bootstrap product docs and a specs folder for a new or existing project, open the next spec, work through or verify an active spec, close a spec by folding findings back into docs, or audit docs/specs coverage and drift.
+---
+
+# Lean Spec Kit
+
+**`docs/` is truth. `specs/` is work.**
+
+A project keeps its durable truth in a few short owning documents and its current
+increment in one small spec. Specs never restate truth; they link it, record the
+scope, contract delta, approach, tasks, verification and findings of one vertical
+slice, then fold durable facts back into the owning docs before closing.
+
+Works in any repo and any coding agent (OpenCode, Claude Code, Codex, Cursor,
+Gemini CLI). Everything the method produces is in English.
+
+## Pick the mode
+
+| The user wants to… | Mode |
+|---|---|
+| set the method up in a new or existing repo | [Bootstrap](#bootstrap) |
+| write the next increment as a spec | [Open the next spec](#open-the-next-spec) |
+| implement or continue the active spec | [Work the active spec](#work-the-active-spec) |
+| finish an increment and update the docs | [Close and fold back](#close-and-fold-back) |
+| find drift, gaps or broken rules | [Audit](#audit) |
+
+Read `references/workflow.md` when a mode needs more detail, edge cases or commit
+guidance. Read `references/example.md` for a complete worked slice.
+
+## The contract
+
+- **Truth**: `PRODUCT.md` (what, why, for whom, scope, principles, metrics, risks)
+  plus `docs/NN-name.md`, one owning topic per file (flow, model, surfaces, API,
+  build, style…). One fact lives in exactly one file; other files link to it.
+- **Work**: `specs/README.md` (rules, index, coverage map) and
+  `specs/TEMPLATE.md`, plus a spec file per started increment.
+- **One active spec at a time**: only one spec is `approved` or `doing`. Future
+  increments are `pending` rows in the index only — no spec file yet.
+- **Lifecycle**: `draft → approved → doing → verified`, or `dropped` with a reason.
+  `verified` and `dropped` are frozen history and are never edited again.
+- **Covers**: each spec lists the truth it touches, citing document and section.
+- **Findings** are append-only while `doing`: what was learned and what the docs
+  must say instead.
+- **Contract delta** is explicit: what changes relative to the truth docs, or `None`.
+- **Fold-back**: durable facts (behavior, schema, UI copy, flags, versions,
+  commands) go into the owning doc in the same commit as the work; then the spec
+  becomes `verified` and the index and coverage map are updated.
+- **ADR only for hard-to-reverse decisions**: `docs/adr/NNNN-slug.md`. Everything
+  else stays in the spec.
+
+## Bootstrap
+
+Set the method up in a new or existing repository.
+
+1. **Inspect the repo first.** Read the README, manifest, existing docs and recent
+   commits. Never invent facts: if something is unknown, ask or leave it out.
+2. **Propose the doc map.** Agree on the topics that deserve their own owning file
+   (for example `01-flow.md`, `02-model.md`, `03-surfaces.md`, `04-api.md`,
+   `05-build.md`). A small project needs fewer files; do not create empty docs.
+   In an existing repo, document what is true today before planning changes;
+   record a brownfield inventory as a spec if the current state is not yet written
+   down.
+3. **Create the truth docs** from `templates/PRODUCT.md` and
+   `templates/docs/README.md`, filling them from the real repo. Put the
+   one-fact-one-file reading table in `docs/README.md` and link it from the agent
+   file.
+4. **Create the work docs.** Copy `templates/specs/README.md` to `specs/README.md`
+   and `templates/specs/TEMPLATE.md` to `specs/TEMPLATE.md`. Replace `<PROJECT>`
+   and replace the sample index/coverage rows with the real plan: future
+   increments are `pending` rows only.
+5. **Update the agent file** (`AGENTS.md`, or `CLAUDE.md`/`GEMINI.md` if that is
+   what the repo uses) using `templates/AGENTS.snippet.md`: the "Reading the docs"
+   table and the "Spec-driven work (lean)" rules. Link, never duplicate, across
+   multiple agent files.
+6. **Check the result**: every doc listed exists, links resolve, no fact appears in
+   two docs, no spec file exists for a pending row.
+
+## Open the next spec
+
+1. Confirm there is no `approved`/`doing` spec. If there is one, stop and resolve
+   it first (finish it, or mark it `dropped` with a reason); there is only one
+   active spec.
+2. Take the first `pending` row in `specs/README.md` or the increment the user
+   named. Do not open a later row.
+3. Copy `specs/TEMPLATE.md` to `specs/NNNN-slug.md` using the next number.
+4. Fill `Goal`, `Scope`, `Out of scope`, `Covers`, `Contract delta`, `Approach`
+   (3–5 bullets), `Tasks` and `Verification`. Keep it a slice, not an essay.
+   Everything the docs already say is linked under `Covers`, not repeated.
+5. Add or replace the index row with a link to the file and status `draft`, and
+   fill the coverage-map row for the truth this slice implements.
+6. Set `approved` when the user approves, `doing` when work starts. Keep
+   `Next step` on one line and update it as the slice moves.
+
+## Work the active spec
+
+- Work only within the active spec's scope. A new idea goes into `Out of scope`
+  or the index as a pending row; it does not expand the slice silently.
+- Check off tasks as they are actually done; keep `Next step` current.
+- Add to `Findings` (append-only) as you learn: what changed, what the docs must
+  say instead. Do not edit earlier findings.
+- Keep the spec free of copied truth: if a fact changes, the owning doc is where
+  it gets written (at fold-back). If the contract delta changes while working,
+  update the spec's `Contract delta` and note it in `Findings`.
+- If a decision is expensive to reverse, write `docs/adr/NNNN-slug.md` now; do not
+  turn the spec into an ADR.
+
+## Close and fold back
+
+1. Every task is done or the remaining scope is explicitly moved out (pending row
+   or dropped, with a reason).
+2. Fold every durable fact into its owning doc: behavior, states, errors, schema
+   fields, routes, flags, UI copy, versions, commands. Done in the same commit as
+   the work or the closing commit.
+3. `Contract delta` matches what was actually folded into the docs.
+4. Hard-to-reverse choices have an ADR in `docs/adr/`.
+5. Set the spec `Status: verified` and make `Next step` say the slice is complete.
+   From now on the file is frozen history: never edit it again.
+6. Update the index row status and the coverage map in `specs/README.md`.
+7. Verify: links resolve, the same fact is not stated twice across docs, the
+   coverage map has no orphan truth section that this slice should have covered.
+8. Report what changed in docs, spec and index.
+
+## Audit
+
+Read `specs/README.md`, every `specs/*.md` and the truth docs; report concrete
+findings with file paths:
+
+- more than one `approved`/`doing` spec, or a `pending` row with a file already
+  written, or a spec file missing from the index;
+- edits to a `verified`/`dropped` spec;
+- durable facts in code or findings that never reached the owning doc;
+- a truth section with no spec in the coverage map (gap), or a spec whose
+  `Covers` points to nothing;
+- the same fact copied into two docs, or specs restating truth instead of linking;
+- index status, coverage map and spec headers disagreeing;
+- a hard-to-reverse decision with no ADR;
+- docs that no longer match the code (drift).
+
+Propose the smallest fixes; do not rewrite history to make an audit pass.
+
+## Files in this kit
+
+- `templates/PRODUCT.md` — truth doc skeleton for product/why/scope.
+- `templates/docs/README.md` — one-fact-one-file reading table.
+- `templates/specs/README.md` — rules, index, coverage map.
+- `templates/specs/TEMPLATE.md` — the spec template.
+- `templates/AGENTS.snippet.md` — agent-file sections to paste.
+- `references/workflow.md` — lifecycle, fold-back checklist, commit guidance and
+  edge cases.
+- `references/example.md` — a complete worked slice from open to verified.

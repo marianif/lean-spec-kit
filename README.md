@@ -1,0 +1,90 @@
+# Lean Spec Kit
+
+**Lean spec-driven development for coding agents: `docs/` is truth, `specs/` is work.**
+
+A coding-agent skill that sets up and runs a light spec workflow in any repo:
+
+- **Truth docs** — `PRODUCT.md` and a few `docs/NN-name.md` files, one owning
+  topic each: one fact, one file, never copied.
+- **Work specs** — one small vertical spec for the current increment, linking the
+  truth it implements instead of restating it. One active spec at a time; future
+  increments are pending rows in an index.
+- **Fold-back** — durable facts from the work land in their owning doc in the same
+  commit that closes the spec; verified specs become frozen history.
+- **ADRs only when hard to reverse** — everything else stays in the spec.
+
+Extracted from real use building [Lantern](https://github.com/marianif/lantern)
+and Storyroom.
+
+## Install
+
+Works with the [skills](https://github.com/vercel-labs/skills) CLI (OpenCode,
+Claude Code, Codex, Cursor and 75+ other agents):
+
+```bash
+# install for the current project
+npx skills add marianif/lean-spec-kit
+
+# install user-wide
+npx skills add marianif/lean-spec-kit -g
+
+# pick the agent explicitly
+npx skills add marianif/lean-spec-kit -g -a opencode -a claude-code -a codex
+```
+
+Manual install for OpenCode:
+
+```bash
+git clone https://github.com/marianif/lean-spec-kit ~/Developer/lean-spec-kit
+ln -s ~/Developer/lean-spec-kit ~/.config/opencode/skills/lean-spec-kit
+```
+
+The repo root is the skill (`SKILL.md` + `templates/` + `references/`), so any
+agent that reads `~/.config/opencode/skills/<name>/SKILL.md` or an equivalent
+skills folder picks it up.
+
+## Use
+
+Just ask in your own words, for example:
+
+- "Bootstrap lean spec kit in this repo" — creates or adapts `PRODUCT.md`,
+  `docs/`, `specs/README.md`, `specs/TEMPLATE.md` and the agent-file sections.
+- "Open the next spec for <increment>" — writes `specs/NNNN-slug.md` from the
+  template as a draft, one active spec at a time.
+- "Work the active spec" — implementation within its scope, tasks checked off,
+  findings appended.
+- "Close the spec and fold back" — updates the owning docs, sets the spec
+  `verified`, updates index and coverage map.
+- "Audit docs and specs" — finds drift, coverage gaps, duplicated facts, multiple
+  active specs, edits to frozen specs.
+
+## What's in the repo
+
+```
+SKILL.md                      the skill (frontmatter + modes)
+templates/
+  PRODUCT.md                  product/why/scope skeleton
+  docs/README.md              one-fact-one-file reading table
+  specs/README.md             rules, index, coverage map
+  specs/TEMPLATE.md           the spec template
+  AGENTS.snippet.md           agent-file sections to paste
+references/
+  workflow.md                 lifecycle, fold-back checklist, commits, edge cases
+  example.md                  a complete slice from pending row to verified
+```
+
+## The method in one screen
+
+1. `PRODUCT.md` + `docs/NN-name.md` say what is true now, one owner per fact.
+2. `specs/README.md` holds the rules, the index (`pending` / `verified` /
+   `dropped` / active rows) and the coverage map (truth → specs).
+3. Start the first pending increment: copy `specs/TEMPLATE.md` to
+   `specs/NNNN-slug.md`, fill scope, `Covers`, contract delta, approach, tasks,
+   verification.
+4. Work the single active spec; `Findings` is append-only.
+5. Close: fold durable facts into the owning docs in the same commit, set
+   `verified`, update index and coverage. A verified spec is history.
+
+## License
+
+[MIT](LICENSE) © 2026 Federica Mariani
