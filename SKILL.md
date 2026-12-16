@@ -1,6 +1,10 @@
 ---
 name: lean-spec-kit
 description: Lean Spec Kit — lean spec-driven development where docs are truth and specs are work. Keeps one-fact-one-file product docs (PRODUCT.md, docs/) that describe what is true, and small vertical spec files (specs/) that record the current increment, with an explicit fold-back that turns shipped work back into updated docs. Use when the user mentions "lean spec kit", "spec kit", spec-driven development, "docs as truth", or wants to bootstrap product docs and a specs folder for a new or existing project, open the next spec, work through or verify an active spec, close a spec by folding findings back into docs, or audit docs/specs coverage and drift.
+license: MIT
+metadata:
+  author: marianif
+  version: "1.0.0"
 ---
 
 # Lean Spec Kit

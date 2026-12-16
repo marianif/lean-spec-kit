@@ -1,5 +1,8 @@
 # Lean Spec Kit
 
+[![Release](https://img.shields.io/github/v/release/marianif/lean-spec-kit)](https://github.com/marianif/lean-spec-kit/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 **Lean spec-driven development for coding agents: `docs/` is truth, `specs/` is work.**
 
 A coding-agent skill that sets up and runs a light spec workflow in any repo:
@@ -71,6 +74,11 @@ templates/
 references/
   workflow.md                 lifecycle, fold-back checklist, commits, edge cases
   example.md                  a complete slice from pending row to verified
+scripts/
+  validate-skill.mjs          checks frontmatter, version, changelog and files
+  release-notes.mjs           builds release notes from CHANGELOG for a tag
+CHANGELOG.md                  release notes, Keep a Changelog format
+RELEASING.md                  release checklist and SemVer policy
 ```
 
 ## The method in one screen
@@ -84,6 +92,13 @@ references/
 4. Work the single active spec; `Findings` is append-only.
 5. Close: fold durable facts into the owning docs in the same commit, set
    `verified`, update index and coverage. A verified spec is history.
+
+## Releases
+
+Versions follow [Semantic Versioning](https://semver.org) and are published as
+[GitHub Releases](https://github.com/marianif/lean-spec-kit/releases) from
+`v*.*.*` tags. Notes come from [CHANGELOG.md](CHANGELOG.md); see
+[RELEASING.md](RELEASING.md) for the release checklist.
 
 ## License
 
