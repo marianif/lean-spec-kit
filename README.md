@@ -35,16 +35,23 @@ npx skills add marianif/lean-spec-kit -g
 npx skills add marianif/lean-spec-kit -g -a opencode -a claude-code -a codex
 ```
 
+Claude Code plugin marketplace:
+
+```bash
+claude plugin marketplace add marianif/lean-spec-kit
+claude plugin install lean-spec-kit@lean-spec-kit
+```
+
 Manual install for OpenCode:
 
 ```bash
 git clone https://github.com/marianif/lean-spec-kit ~/Developer/lean-spec-kit
-ln -s ~/Developer/lean-spec-kit ~/.config/opencode/skills/lean-spec-kit
+ln -s ~/Developer/lean-spec-kit/skills/lean-spec-kit ~/.config/opencode/skills/lean-spec-kit
 ```
 
-The repo root is the skill (`SKILL.md` + `templates/` + `references/`), so any
-agent that reads `~/.config/opencode/skills/<name>/SKILL.md` or an equivalent
-skills folder picks it up.
+The skill lives at `skills/lean-spec-kit/` (`SKILL.md` + `templates/` +
+`references/`), the layout understood by the `skills` CLI, GitHub CLI
+`gh skill publish` and the Claude Code plugin marketplace.
 
 ## Use
 
@@ -64,18 +71,22 @@ Just ask in your own words, for example:
 ## What's in the repo
 
 ```
-SKILL.md                      the skill (frontmatter + modes)
-templates/
-  PRODUCT.md                  product/why/scope skeleton
-  docs/README.md              one-fact-one-file reading table
-  specs/README.md             rules, index, coverage map
-  specs/TEMPLATE.md           the spec template
-  AGENTS.snippet.md           agent-file sections to paste
-references/
-  workflow.md                 lifecycle, fold-back checklist, commits, edge cases
-  example.md                  a complete slice from pending row to verified
+skills/lean-spec-kit/         the skill (canonical installable folder)
+  SKILL.md                    frontmatter + modes
+  templates/
+    PRODUCT.md                product/why/scope skeleton
+    docs/README.md            one-fact-one-file reading table
+    specs/README.md           rules, index, coverage map
+    specs/TEMPLATE.md         the spec template
+    AGENTS.snippet.md         agent-file sections to paste
+  references/
+    workflow.md               lifecycle, fold-back checklist, commits, edge cases
+    example.md                a complete slice from pending row to verified
+.claude-plugin/
+  plugin.json                 Claude Code plugin manifest
+  marketplace.json            self-hosted marketplace entry
 scripts/
-  validate-skill.mjs          checks frontmatter, version, changelog and files
+  validate-skill.mjs          checks frontmatter, version, manifests, files
   release-notes.mjs           builds release notes from CHANGELOG for a tag
 CHANGELOG.md                  release notes, Keep a Changelog format
 RELEASING.md                  release checklist and SemVer policy

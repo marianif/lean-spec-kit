@@ -1,14 +1,16 @@
 #!/usr/bin/env node
-// Validate the skill frontmatter, version and bundled files.
+// Validate the skill frontmatter, version, plugin manifests and bundled files.
 import { readFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const skillDir = join(root, "skills", "lean-spec-kit");
 const errors = [];
 
-const skill = readFileSync(join(root, "SKILL.md"), "utf8");
+const skill = readFileSync(join(skillDir, "SKILL.md"), "utf8");
 const match = skill.match(/^---\n([\s\S]*?)\n---\n/);
+let version = "";
 if (!match) {
   errors.push("SKILL.md: missing YAML frontmatter");
 } else {
@@ -21,10 +23,13 @@ if (!match) {
   const description = field("description");
   const license = field("license");
   const versionMatch = frontmatter.match(/^metadata:\s*\n(?:[ \t]+.*\n)*?[ \t]+version:\s*(.+)$/m);
-  const version = versionMatch ? versionMatch[1].trim().replace(/^["']|["']$/g, "") : "";
+  version = versionMatch ? versionMatch[1].trim().replace(/^["']|["']$/g, "") : "";
 
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name) || name.length > 64) {
     errors.push(`SKILL.md: invalid name "${name}"`);
+  }
+  if (name !== "lean-spec-kit") {
+    errors.push(`SKILL.md: name must match the folder name (got "${name}")`);
   }
   if (!description || description.length > 1024) {
     errors.push(
@@ -44,19 +49,40 @@ if (!match) {
 }
 
 const required = [
-  "LICENSE",
   "README.md",
   "CHANGELOG.md",
-  "templates/PRODUCT.md",
-  "templates/docs/README.md",
-  "templates/specs/README.md",
-  "templates/specs/TEMPLATE.md",
-  "templates/AGENTS.snippet.md",
-  "references/workflow.md",
-  "references/example.md",
+  "LICENSE",
+  ".claude-plugin/plugin.json",
+  ".claude-plugin/marketplace.json",
+  "skills/lean-spec-kit/SKILL.md",
+  "skills/lean-spec-kit/templates/PRODUCT.md",
+  "skills/lean-spec-kit/templates/docs/README.md",
+  "skills/lean-spec-kit/templates/specs/README.md",
+  "skills/lean-spec-kit/templates/specs/TEMPLATE.md",
+  "skills/lean-spec-kit/templates/AGENTS.snippet.md",
+  "skills/lean-spec-kit/references/workflow.md",
+  "skills/lean-spec-kit/references/example.md",
 ];
 for (const file of required) {
   if (!existsSync(join(root, file))) errors.push(`missing file: ${file}`);
+}
+
+for (const file of [".claude-plugin/plugin.json", ".claude-plugin/marketplace.json"]) {
+  try {
+    const json = JSON.parse(readFileSync(join(root, file), "utf8"));
+    if (version && json.version && json.version !== version) {
+      errors.push(`${file}: version "${json.version}" does not match SKILL.md "${version}"`);
+    }
+    if (file.endsWith("marketplace.json")) {
+      const entry = json.plugins?.find((p) => p.name === "lean-spec-kit");
+      if (!entry) errors.push(`${file}: missing lean-spec-kit plugin entry`);
+      else if (version && entry.version && entry.version !== version) {
+        errors.push(`${file}: plugin version "${entry.version}" does not match SKILL.md "${version}"`);
+      }
+    }
+  } catch (error) {
+    errors.push(`${file}: invalid JSON (${error.message})`);
+  }
 }
 
 if (errors.length) {

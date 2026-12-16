@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-16
+
+### Added
+
+- Claude Code plugin manifest: install with
+  `claude plugin marketplace add marianif/lean-spec-kit` then
+  `claude plugin install lean-spec-kit@lean-spec-kit`.
+- Canonical skill layout `skills/lean-spec-kit/`, compatible with the `skills`
+  CLI, GitHub CLI `gh skill publish` and the Claude Code plugin marketplace.
+- Validation now checks the plugin manifests and their versions against
+  `SKILL.md`.
+
 ## [1.0.0] - 2026-12-16
 
 ### Added
@@ -21,5 +33,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Release automation: version validation, changelog-driven GitHub Releases and
   release checklist.
 
-[Unreleased]: https://github.com/marianif/lean-spec-kit/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/marianif/lean-spec-kit/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/marianif/lean-spec-kit/releases/tag/v1.1.0
 [1.0.0]: https://github.com/marianif/lean-spec-kit/releases/tag/v1.0.0

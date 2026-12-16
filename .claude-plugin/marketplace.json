@@ -1,0 +1,30 @@
+{
+  "name": "lean-spec-kit",
+  "description": "Lean spec-driven development: docs are truth, specs are work.",
+  "owner": {
+    "name": "Federica Mariani",
+    "url": "https://github.com/marianif"
+  },
+  "plugins": [
+    {
+      "name": "lean-spec-kit",
+      "source": "./",
+      "description": "Lean spec-driven development skill: one-fact-one-file product docs, one active vertical spec, fold-back before closing.",
+      "version": "1.1.0",
+      "author": {
+        "name": "Federica Mariani",
+        "url": "https://github.com/marianif"
+      },
+      "homepage": "https://github.com/marianif/lean-spec-kit",
+      "repository": "https://github.com/marianif/lean-spec-kit",
+      "license": "MIT",
+      "keywords": [
+        "spec-kit",
+        "spec-driven-development",
+        "docs",
+        "workflow",
+        "agent-skills"
+      ]
+    }
+  ]
+}

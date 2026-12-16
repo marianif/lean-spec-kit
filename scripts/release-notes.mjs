@@ -14,7 +14,10 @@ if (!/^v\d+\.\d+\.\d+$/.test(tag)) {
   process.exit(1);
 }
 
-const skill = readFileSync(join(root, "SKILL.md"), "utf8");
+const skill = readFileSync(
+  join(root, "skills", "lean-spec-kit", "SKILL.md"),
+  "utf8"
+);
 const frontmatter = skill.match(/^---\n([\s\S]*?)\n---\n/)?.[1] || "";
 const versionMatch = frontmatter.match(
   /^metadata:\s*\n(?:[ \t]+.*\n)*?[ \t]+version:\s*(.+)$/m

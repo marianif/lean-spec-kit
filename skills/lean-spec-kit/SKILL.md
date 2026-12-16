@@ -4,7 +4,7 @@ description: Lean Spec Kit — lean spec-driven development where docs are truth
 license: MIT
 metadata:
   author: marianif
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Lean Spec Kit
