@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-27
+
 ### Added
 
 - `scripts/auto-queue-check.mjs`: read-only Auto queue setup preflight with
@@ -72,7 +74,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Release automation: version validation, changelog-driven GitHub Releases and
   release checklist.
 
-[Unreleased]: https://github.com/marianif/lean-spec-kit/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/marianif/lean-spec-kit/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/marianif/lean-spec-kit/releases/tag/v1.3.0
 [1.2.0]: https://github.com/marianif/lean-spec-kit/releases/tag/v1.2.0
 [1.1.0]: https://github.com/marianif/lean-spec-kit/releases/tag/v1.1.0
 [1.0.0]: https://github.com/marianif/lean-spec-kit/releases/tag/v1.0.0
