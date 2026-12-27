@@ -136,14 +136,23 @@ is required so the frozen-spec git history check can see the full log.
 
 What the script checks mechanically:
 
-- spec file naming (`NNNN-slug.md`), required headers (`Status`, `Covers`,
-  `Next step`), missing template sections, unchecked tasks in frozen specs;
+- spec file naming (`NNNN-slug.md`, version dots allowed), required headers
+  (`Status`, `Covers`, `Next step`) in either bare form or `- **Field:** …`
+  bullets, missing template sections, unchecked tasks; a trailing parenthetical
+  on a status annotation is ignored;
 - at most one `approved`/`doing` spec; index ↔ files agreement; pending rows
-  without a file; missing files for non-pending rows; status mismatches;
-- `Covers` and coverage-map doc references exist; coverage map ids exist in the
-  index; non-pending specs absent from the coverage map (warning);
-- verified/dropped specs never edited after freezing, including uncommitted
-  edits (needs git; skipped with a warning outside a git repository);
+  without a file; missing files for non-pending rows (a dropped row without a
+  file is complete); status mismatches;
+- `Covers` and coverage-map doc references exist; all `Truth | Covered by`
+  tables are merged; coverage map ids exist in the index; non-pending specs
+  absent from the coverage map (warning); a covered cell that says pending /
+  no spec yet is intentional; dates and numbers with units are not spec ids;
+- **frozen verified/dropped specs are history**: the audit no longer asks them
+  for the current template, `Next step`, `Covers` links or checked tasks. Real
+  post-verification edits, including uncommitted ones, are accepted only when
+  listed in optional `specs/audit-exceptions.json`:
+  `{ "frozenEdits": [ { "spec": "NNNN-slug.md", "commit": "<7-40 hex>", "reason": "…" } ] }`
+  (needs git for the history check; malformed or unused entries warn/fail);
 - the `Reading the docs` table in `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` points
   to existing files;
 - relative Markdown links in truth docs, `specs/README.md` and spec files resolve.

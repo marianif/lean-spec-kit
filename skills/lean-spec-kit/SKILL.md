@@ -4,7 +4,7 @@ description: Lean Spec Kit — lean spec-driven development where docs are truth
 license: MIT
 metadata:
   author: marianif
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # Lean Spec Kit
@@ -169,8 +169,13 @@ Start with the mechanical checks. If the repo has `scripts/spec-audit.mjs`, run
 `node scripts/spec-audit.mjs`; otherwise run this skill's copy with the repo root
 as argument: `node <this-skill>/scripts/spec-audit.mjs <repo-root> [--strict]`.
 It checks the index, statuses, one active spec, pending rows vs files, `Covers`
-docs, coverage map, frozen verified/dropped specs, the reading table and local
-links. Fix every error; handle warnings or explain why they are intentional.
+docs, every coverage map, frozen verified/dropped specs, the reading table and
+local links. Metadata is accepted as bare `Status:` lines or `- **Status:**`
+bullets; frozen verified/dropped specs are not held to the current template or
+`Covers` links (history is not edited). A real post-verification edit is
+acknowledged explicitly, with spec, commit and reason, in an optional
+`specs/audit-exceptions.json`: `{ "frozenEdits": [ … ] }`. Fix every error;
+handle warnings or explain why they are intentional.
 
 Then review what a script cannot see. Read `specs/README.md`, every `specs/*.md`
 and the truth docs; report concrete findings with file paths:

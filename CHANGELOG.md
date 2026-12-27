@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-27
+
+### Fixed
+
+- `scripts/spec-audit.mjs`: spec metadata is accepted both as bare `Status:` lines
+  and as `- **Status:**` bullets, and trailing parenthetical annotations on a
+  status are ignored; spec filenames may contain version dots (`0084-…-v0.1.1.md`).
+- `scripts/spec-audit.mjs`: frozen verified/dropped specs are history — the audit
+  no longer asks them for the current template, `Covers` links, `Next step` or
+  checked tasks. Real post-verification edits are accepted only when listed with
+  spec, commit and reason in an optional `specs/audit-exceptions.json`
+  (`{ "frozenEdits": [ … ] }`); malformed or unused entries are reported.
+- `scripts/spec-audit.mjs`: all `Truth | Covered by` tables in `specs/README.md`
+  are merged; coverage cells that say pending / no spec yet are accepted as
+  intentional; years in dates and numbers with units (`1024px`) are no longer
+  mistaken for spec ids; a dropped index row without a spec file is complete.
+- Documentation: `SKILL.md` and `references/workflow.md` describe the tolerant
+  audit rules and the exceptions file.
+
 ## [1.3.0] - 2026-12-27
 
 ### Added
@@ -74,7 +93,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Release automation: version validation, changelog-driven GitHub Releases and
   release checklist.
 
-[Unreleased]: https://github.com/marianif/lean-spec-kit/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/marianif/lean-spec-kit/compare/v1.3.1...HEAD
+[1.3.1]: https://github.com/marianif/lean-spec-kit/releases/tag/v1.3.1
 [1.3.0]: https://github.com/marianif/lean-spec-kit/releases/tag/v1.3.0
 [1.2.0]: https://github.com/marianif/lean-spec-kit/releases/tag/v1.2.0
 [1.1.0]: https://github.com/marianif/lean-spec-kit/releases/tag/v1.1.0
