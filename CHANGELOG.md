@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `scripts/auto-queue-check.mjs`: read-only Auto queue setup preflight with
+  `--offline`, `--json` and `--strict`. Checks repo wiring, workflow triggers,
+  permissions, SHA pins, OpenCode pin and root-owned config, OpenCode deny rules,
+  queue/spec eligibility, git state, and via `gh api` on GitHub: default branch,
+  Actions, default permissions, whether Actions may create pull requests,
+  referenced secret names, main protection/ruleset bypass, remote workflow and
+  Auto queue marker, and open auto PRs. Never reads secret values.
 - Opt-in **Auto queue** mode (a mode of this kit, not a separate skill):
   `references/auto-queue.md` with `Executor`/`Kind`/`Open questions`/`Runs`
   fields, `blocked` status, queue rules, guard, integration train and trust

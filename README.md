@@ -75,6 +75,8 @@ Just ask in your own words, for example:
 - "Set up Auto queue" — opt-in mode for approved `Executor: agent` specs; see
   `skills/lean-spec-kit/references/auto-queue.md` and the snippets under
   `skills/lean-spec-kit/templates/auto-queue/`.
+- "Check the Auto queue setup" — `node skills/lean-spec-kit/scripts/auto-queue-check.mjs <repo>`
+  (read-only preflight: wiring, workflow pins, OpenCode denies, queue and GitHub settings).
 
 ## What's in the repo
 
@@ -103,6 +105,7 @@ skills/lean-spec-kit/         the skill (canonical installable folder)
   scripts/
     spec-audit.mjs            zero-dependency audit: index, statuses, frozen specs, links
     auto-queue.mjs            zero-dependency trusted Auto queue orchestrator
+    auto-queue-check.mjs      read-only setup check for Auto queue (local + GitHub)
 .claude-plugin/
   plugin.json                 Claude Code plugin manifest
   marketplace.json            self-hosted marketplace entry

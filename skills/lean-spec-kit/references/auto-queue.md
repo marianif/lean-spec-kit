@@ -21,6 +21,56 @@ rules and audit exactly as before.
 - `scripts/spec-audit.mjs` from this kit (it checks Auto queue rules only when
   the marker is present).
 
+## Setup check
+
+The kit ships a read-only preflight, `scripts/auto-queue-check.mjs`. Run it from
+the skill before enabling Auto queue, before the first run, and whenever a run
+fails before doing any work:
+
+```bash
+node <skill>/scripts/auto-queue-check.mjs <repo>            # local + GitHub (gh CLI)
+node <skill>/scripts/auto-queue-check.mjs <repo> --offline  # local only
+node <skill>/scripts/auto-queue-check.mjs <repo> --json     # machine-readable
+```
+
+Exit 0 means ready (warnings allowed); `--strict` also fails on warnings; exit 1
+means at least one error. It never writes and never reads secret values; it
+checks only secret names.
+
+What it verifies:
+
+- **Repo wiring**: `## Auto queue` marker, `specs/TEMPLATE.md` fields, the AGENTS
+  block with commands, required files, orchestrator syntax and drift against the
+  kit copy.
+- **Workflow**: triggers are only `schedule` and `workflow_dispatch`; top-level
+  `permissions: {}`; job permissions are only `contents: write` and
+  `pull-requests: write`; actions pinned to full commit SHAs;
+  `persist-credentials: false`; timeout, concurrency, fetch depth; OpenCode
+  pinned to an exact release with checksum; root-owned config under
+  `/opt/auto-queue/config`; `AUTO_MODEL`; model secret wiring.
+- **OpenCode permissions**: required denies (web, external directories, question
+  tool, `.env`/key reads, edit of protected files, `git push`/`sudo`/network
+  CLIs) and a warning when the repo has its own `opencode.json*` or
+  `.opencode/` that the CI config would merge with.
+- **Queue**: tolerant spec metadata parsing; `Kind`, fenced bash
+  `Verification` (with `bash -n` syntax check), blocking questions, `one doing`,
+  human-approved collisions, index agreement, Runs consistency; an empty queue is
+  a warning, not an error.
+- **Git state**: tracked changes, current branch, local `main` vs `origin/main`
+  as of the last fetch.
+- **GitHub** (via read-only `gh api`; skipped with `--offline`): default branch
+  `main`, public vs private, auto-merge off, secret scanning + push protection,
+  Actions enabled, default workflow permissions, **Actions allowed to create pull
+  requests** (its absence makes the final PR step fail with 403), referenced
+  secrets present by name, active PR/force-push/deletion protection on `main`,
+  ruleset bypass limited to repository admin, workflow/orchestrator/marker on
+  `main`, open `auto/*` PRs.
+
+Every `FAIL`/`WARN` line prints a concrete fix (a Settings step or a `gh`
+command). Use `--offline` when no `gh` is available; without it, missing or
+unauthenticated `gh` is an error so "READY" always means the GitHub side was
+verified.
+
 ## Spec fields
 
 ```

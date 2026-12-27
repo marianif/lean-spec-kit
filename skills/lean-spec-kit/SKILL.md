@@ -28,6 +28,7 @@ Gemini CLI). Everything the method produces is in English.
 | implement or continue the active spec | [Work the active spec](#work-the-active-spec) |
 | finish an increment and update the docs | [Close and fold back](#close-and-fold-back) |
 | run approved agent specs unattended (opt-in repositories) | [Auto queue](#auto-queue) |
+| verify the Auto queue setup is ready for this repo | [Auto queue](#auto-queue) |
 | find drift, gaps or broken rules | [Audit](#audit) |
 
 Read `references/workflow.md` when a mode needs more detail, edge cases or commit
@@ -155,6 +156,12 @@ still apply except the explicit overrides in `references/auto-queue.md`.
 - Wiring files live in `templates/auto-queue/` and `scripts/auto-queue.mjs`; the
   full rules, guard, trust boundary and audit additions are in
   `references/auto-queue.md`.
+- Before enabling or before the first run, run the read-only setup check:
+  `node scripts/auto-queue-check.mjs <repo>` (from this skill; `--offline` skips
+  GitHub, `--json` for machines, `--strict` fails on warnings). It verifies repo
+  wiring, workflow pins and permissions, OpenCode denies, queue eligibility, git
+  state and the GitHub settings (Actions PR creation, secrets by name, main
+  protection) with a concrete fix for every failure.
 
 ## Audit
 
@@ -196,3 +203,5 @@ Propose the smallest fixes; do not rewrite history to make an audit pass.
   agent block, OpenCode config, prompt, workflow).
 - `scripts/auto-queue.mjs` — zero-dependency trusted orchestrator for Auto queue
   (copy into the repo's `scripts/`).
+- `scripts/auto-queue-check.mjs` — read-only setup check for Auto queue (run from
+  the skill against the repo; `--offline`, `--json`, `--strict`).

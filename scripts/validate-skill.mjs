@@ -69,6 +69,7 @@ const required = [
   "skills/lean-spec-kit/templates/auto-queue/ci/auto-queue.yml",
   "skills/lean-spec-kit/scripts/spec-audit.mjs",
   "skills/lean-spec-kit/scripts/auto-queue.mjs",
+  "skills/lean-spec-kit/scripts/auto-queue-check.mjs",
   "skills/lean-spec-kit/references/workflow.md",
   "skills/lean-spec-kit/references/example.md",
   "skills/lean-spec-kit/references/auto-queue.md",
