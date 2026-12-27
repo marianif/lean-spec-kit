@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Opt-in **Auto queue** mode (a mode of this kit, not a separate skill):
+  `references/auto-queue.md` with `Executor`/`Kind`/`Open questions`/`Runs`
+  fields, `blocked` status, queue rules, guard, integration train and trust
+  boundary; snippets in `templates/auto-queue/` (spec fields, specs README
+  section, agent block, root-owned OpenCode config, prompt template, pinned
+  GitHub Actions workflow).
+- `scripts/auto-queue.mjs`: zero-dependency trusted orchestrator. Runs OpenCode
+  as an unprivileged user without the push token, guards the diff (forbidden
+  paths, frozen specs, Verification/Executor/Kind, test weakening), runs
+  independent scoped verification, finalizes `verified`/`blocked`/`partial`
+  and appends `Runs`, pushes spec branches and the train without touching
+  `main`, and opens or updates the morning PR.
+- `scripts/spec-audit.mjs`: Auto queue checks, active only when
+  `specs/README.md` contains `## Auto queue`.
+
 ## [1.2.0] - 2026-12-16
 
 ### Added

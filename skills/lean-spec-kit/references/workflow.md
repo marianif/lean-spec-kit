@@ -3,6 +3,11 @@
 Details behind the modes in `SKILL.md`: lifecycle, fold-back checklist, commit
 guidance and edge cases.
 
+> Opt-in exception: repositories with `## Auto queue` in `specs/README.md` run
+> approved `Executor: agent` specs unattended. Those repos follow
+> `references/auto-queue.md` for the extra status `blocked`, several approved
+> agent specs, `Runs`, branches and the guard; every other rule here still applies.
+
 ## Truth vs work
 
 | | Truth (`PRODUCT.md`, `docs/`) | Work (`specs/`) |

@@ -61,9 +61,17 @@ const required = [
   "skills/lean-spec-kit/templates/specs/TEMPLATE.md",
   "skills/lean-spec-kit/templates/AGENTS.snippet.md",
   "skills/lean-spec-kit/templates/ci/spec-audit.yml",
+  "skills/lean-spec-kit/templates/auto-queue/SPEC.snippet.md",
+  "skills/lean-spec-kit/templates/auto-queue/specs-README.section.md",
+  "skills/lean-spec-kit/templates/auto-queue/AGENTS.snippet.md",
+  "skills/lean-spec-kit/templates/auto-queue/opencode.json",
+  "skills/lean-spec-kit/templates/auto-queue/PROMPT.md",
+  "skills/lean-spec-kit/templates/auto-queue/ci/auto-queue.yml",
   "skills/lean-spec-kit/scripts/spec-audit.mjs",
+  "skills/lean-spec-kit/scripts/auto-queue.mjs",
   "skills/lean-spec-kit/references/workflow.md",
   "skills/lean-spec-kit/references/example.md",
+  "skills/lean-spec-kit/references/auto-queue.md",
 ];
 for (const file of required) {
   if (!existsSync(join(root, file))) errors.push(`missing file: ${file}`);

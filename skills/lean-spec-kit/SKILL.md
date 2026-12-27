@@ -1,6 +1,6 @@
 ---
 name: lean-spec-kit
-description: Lean Spec Kit — lean spec-driven development where docs are truth and specs are work. Keeps one-fact-one-file product docs (PRODUCT.md, docs/) that describe what is true, and small vertical spec files (specs/) that record the current increment, with an explicit fold-back that turns shipped work back into updated docs. Use when the user mentions "lean spec kit", "spec kit", spec-driven development, "docs as truth", or wants to bootstrap product docs and a specs folder for a new or existing project, open the next spec, work through or verify an active spec, close a spec by folding findings back into docs, or audit docs/specs coverage and drift.
+description: Lean Spec Kit — lean spec-driven development where docs are truth and specs are work. Keeps one-fact-one-file product docs (PRODUCT.md, docs/) that describe what is true, and small vertical spec files (specs/) that record the current increment, with an explicit fold-back that turns shipped work back into updated docs. Includes an opt-in Auto queue mode for unattended Executor: agent specs (queue, branches, guard, independent verification). Use when the user mentions "lean spec kit", "spec kit", spec-driven development, "docs as truth", "auto queue", or wants to bootstrap product docs and a specs folder, open or verify a spec, close a spec by folding findings back into docs, run approved agent specs unattended, or audit docs/specs coverage and drift.
 license: MIT
 metadata:
   author: marianif
@@ -27,6 +27,7 @@ Gemini CLI). Everything the method produces is in English.
 | write the next increment as a spec | [Open the next spec](#open-the-next-spec) |
 | implement or continue the active spec | [Work the active spec](#work-the-active-spec) |
 | finish an increment and update the docs | [Close and fold back](#close-and-fold-back) |
+| run approved agent specs unattended (opt-in repositories) | [Auto queue](#auto-queue) |
 | find drift, gaps or broken rules | [Audit](#audit) |
 
 Read `references/workflow.md` when a mode needs more detail, edge cases or commit
@@ -43,6 +44,9 @@ guidance. Read `references/example.md` for a complete worked slice.
   increments are `pending` rows in the index only — no spec file yet.
 - **Lifecycle**: `draft → approved → doing → verified`, or `dropped` with a reason.
   `verified` and `dropped` are frozen history and are never edited again.
+- **Auto queue is opt-in**: only a repo with `## Auto queue` in `specs/README.md`
+  uses the unattended mode (`Executor: agent`, multiple approved agent specs,
+  `blocked`, `Runs`). Every other repo follows the base rules unchanged.
 - **Covers**: each spec lists the truth it touches, citing document and section.
 - **Findings** are append-only while `doing`: what was learned and what the docs
   must say instead.
@@ -129,6 +133,29 @@ Set the method up in a new or existing repository.
    coverage map has no orphan truth section that this slice should have covered.
 8. Report what changed in docs, spec and index.
 
+## Auto queue
+
+Only for repositories that opted in with a `## Auto queue` section in
+`specs/README.md`. It is a mode of this kit, not a second method: the base rules
+still apply except the explicit overrides in `references/auto-queue.md`.
+
+- A person approves specs with `Executor: agent` and `Kind: feature | fix`; several
+  `approved` agent specs form the queue (lowest number first), only one is
+  `doing`, `blocked` parks a spec for a human. Only `[blocking]` open questions
+  stop work; non-blocking decisions go to `Findings`.
+- `Verification` must contain fenced `bash`/`sh` blocks with scoped commands.
+  Tests are never weakened to pass; correcting a wrong test needs
+  `Test changes: allowed` in the approved spec header.
+- A trusted workflow runs the agent in an isolated workspace without the push
+  token, guards the diff, re-runs verification as an unprivileged user, then
+  finalizes `verified`/`blocked`/`partial` and appends `Runs`:
+  `- YYYY-MM-DD · agent · done|partial|blocked|failed · details`.
+- Git: spec branch `feature/NNNN-slug` or `fix/NNNN-slug` from the integration
+  train `auto/YYYY-MM-DD`; one morning PR to `main`; merge is human only.
+- Wiring files live in `templates/auto-queue/` and `scripts/auto-queue.mjs`; the
+  full rules, guard, trust boundary and audit additions are in
+  `references/auto-queue.md`.
+
 ## Audit
 
 Start with the mechanical checks. If the repo has `scripts/spec-audit.mjs`, run
@@ -163,3 +190,9 @@ Propose the smallest fixes; do not rewrite history to make an audit pass.
 - `references/workflow.md` — lifecycle, fold-back checklist, commit guidance and
   edge cases.
 - `references/example.md` — a complete worked slice from open to verified.
+- `references/auto-queue.md` — the opt-in Auto queue mode: fields, queue, guard,
+  branches, trust boundary and audit additions.
+- `templates/auto-queue/` — opt-in snippets (spec fields, specs README section,
+  agent block, OpenCode config, prompt, workflow).
+- `scripts/auto-queue.mjs` — zero-dependency trusted orchestrator for Auto queue
+  (copy into the repo's `scripts/`).

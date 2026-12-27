@@ -16,6 +16,10 @@ A coding-agent skill that sets up and runs a light spec workflow in any repo:
 - **Fold-back** — durable facts from the work land in their owning doc in the same
   commit that closes the spec; verified specs become frozen history.
 - **ADRs only when hard to reverse** — everything else stays in the spec.
+- **Auto queue (opt-in)** — approved `Executor: agent` specs run unattended in a
+  trusted CI orchestrator: queue, guard, independent verification, `Runs`
+  handoff, integration train `auto/YYYY-MM-DD` and one morning PR. Opt-in per
+  repo with `## Auto queue` in `specs/README.md`; the base method is unchanged.
 
 Extracted from real use building [Lantern](https://github.com/marianif/lantern)
 and Storyroom.
@@ -68,6 +72,9 @@ Just ask in your own words, for example:
   `verified`, updates index and coverage map.
 - "Audit docs and specs" — runs `scripts/spec-audit.mjs` for index, statuses,
   frozen specs and links, then reviews drift, coverage gaps and duplicated facts.
+- "Set up Auto queue" — opt-in mode for approved `Executor: agent` specs; see
+  `skills/lean-spec-kit/references/auto-queue.md` and the snippets under
+  `skills/lean-spec-kit/templates/auto-queue/`.
 
 ## What's in the repo
 
@@ -83,10 +90,19 @@ skills/lean-spec-kit/         the skill (canonical installable folder)
   references/
     workflow.md               lifecycle, fold-back checklist, commits, edge cases
     example.md                a complete slice from pending row to verified
+    auto-queue.md             opt-in Auto queue mode: fields, queue, guard, trust boundary
   templates/ci/
     spec-audit.yml            GitHub Actions workflow for the audit
+  templates/auto-queue/
+    SPEC.snippet.md           optional Executor/Kind/Open questions/Runs fields
+    specs-README.section.md   the opt-in ## Auto queue section
+    AGENTS.snippet.md         commands and boundaries for auto runs
+    opencode.json             root-owned OpenCode permissions for CI
+    PROMPT.md                 agent prompt template
+    ci/auto-queue.yml         trusted GitHub Actions workflow (pinned actions)
   scripts/
     spec-audit.mjs            zero-dependency audit: index, statuses, frozen specs, links
+    auto-queue.mjs            zero-dependency trusted Auto queue orchestrator
 .claude-plugin/
   plugin.json                 Claude Code plugin manifest
   marketplace.json            self-hosted marketplace entry

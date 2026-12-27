@@ -1,0 +1,12 @@
+## Auto queue
+
+This repository opts in to Lean Spec Kit's **Auto queue** mode for approved specs with `Executor: agent`. The full rules live in the kit's `references/auto-queue.md`; these are the local consequences.
+
+- **Queue:** `Executor: agent` + `approved`, lowest spec number first; a `doing` spec with a WIP branch resumes first. Only one spec is `doing`; several `approved` agent specs are allowed. A person sets `approved`, `Executor: agent` and `Kind: feature | fix`; automation never promotes a draft.
+- **Eligibility:** no open `[blocking]` question in `Open questions`, and `Verification` contains at least one fenced `bash` block (or `sh`/`shell`/`zsh`) with the exact commands, scoped to what the slice can affect. Out-of-scope baseline failures are logged and ignored; in-scope checks must pass. The workflow runs a baseline before the agent and re-runs the blocks independently after the work.
+- **Test changes:** never delete, skip, focus or weaken tests to pass. Correcting a test that is demonstrably wrong against truth docs and scope requires `Test changes: allowed` in the spec header; otherwise fix production code or stop `blocked`.
+- **Statuses:** the base lifecycle still applies; Auto queue adds `blocked` (parked for a human, outside the queue; edit the spec and set `approved` again). `done` becomes `verified` only after independent verification; `partial` keeps `doing` and resumes next run; attempts are capped, then `blocked`.
+- **Runs:** append one line per turn under `## Runs`: `- YYYY-MM-DD · agent · done|partial|blocked|failed · details`. `Next step` stays the one-line pointer; `Findings` stays append-only during work.
+- **Branches:** `feature/NNNN-slug` or `fix/NNNN-slug`, cut from the integration train `auto/YYYY-MM-DD`; verified specs merge into the train; one morning PR train → `main`; merge is human only, never automated.
+- **Guard:** the workflow refuses forbidden paths (`.github/**`, `AGENTS.md`, `scripts/auto-queue*`, `opencode.json*`, `.opencode/**`, `specs/TEMPLATE.md`, `.trail/**`), edits to `verified`/`dropped` specs, changes to `## Verification`, `Executor` or `Kind`, and test weakening without `Test changes: allowed`.
+- **Trust:** the agent runs as an unprivileged user without the push token; the repo cannot change the root-owned OpenCode config; web tools and secret reads are denied; triggers are only `schedule` and `workflow_dispatch`.
