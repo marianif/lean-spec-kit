@@ -420,7 +420,8 @@ function pushBranch(branch) {
 }
 
 function readSpecAt(ref, specFile) {
-  return git(["show", `${ref}:${specFile}`]).out;
+  const path = specFile.startsWith("specs/") ? specFile : `specs/${specFile}`;
+  return git(["show", `${ref}:${path}`]).out;
 }
 
 function listSpecFiles() {
@@ -500,8 +501,12 @@ function globalConfigReady() {
 function buildQueue(states, wip) {
   const resume = [];
   for (const [file, wipInfo] of wip) {
+    const trainSpec = states.get(file);
+    // A WIP branch survives a blocked run for inspection; the train status is
+    // the source of truth. Only an approved/doing spec may resume its branch.
+    if (!trainSpec || !["approved", "doing"].includes(trainSpec.status)) continue;
     const id = file.slice(0, 4);
-    resume.push({ id, file, mode: "resume", branch: wipInfo.branch, baseText: wipInfo.text, meta: wipInfo.meta });
+    resume.push({ id, file, mode: "resume", branch: wipInfo.branch, baseText: wipInfo.text, meta: trainSpec });
   }
   const fresh = [];
   for (const spec of states.values()) {
@@ -521,7 +526,7 @@ function buildQueue(states, wip) {
       log(`skip ${spec.file}: Verification has no bash/sh code block`);
       continue;
     }
-    fresh.push({ id, file: spec.file, mode: "new", branch: null, baseText: spec.text, meta: spec });
+    fresh.push({ id, file: spec.file, mode: "new", branch: null, kind: spec.kind, baseText: spec.text, meta: spec });
   }
   resume.sort((a, b) => a.id.localeCompare(b.id));
   fresh.sort((a, b) => a.id.localeCompare(b.id));
@@ -722,7 +727,6 @@ function blockedOnTrain({ specFile, specText, reason, id, kind, branch }) {
   text = appendRun(text, { date: romeDate(), by: "agent", outcome: "blocked", details: reason });
   writeFinalState(specFile, text, "blocked");
   commitFinalState(`spec(${id}): blocked by auto queue`);
-  ctx.train = headSha();
   pushBranch(ctx.train);
   return outcomeEntry({ id, file: specFile, kind, branch }, "blocked", reason);
 }
@@ -742,7 +746,8 @@ function partialOnBranch({ specFile, specText, base, reason, id, kind, branch })
 // --- Per-spec pipeline -------------------------------------------------------
 
 async function processSpec(item) {
-  const { id, file: specFile, kind } = item;
+  const { id, file: specFile } = item;
+  const kind = item.kind || item.meta?.kind || "feature";
   const workBranch = item.mode === "resume" ? item.branch : `${kind}/${specFile.replace(/\.md$/, "")}`;
 
   // 1. Prepare the base on the spec branch.
@@ -926,7 +931,6 @@ async function processSpec(item) {
         // Should not happen: finalSha descends from train through base.
         botGit(["merge", "--no-edit", "-m", `spec(${id}): merge auto queue work`, finalSha]);
       }
-      ctx.train = headSha();
       pushBranch(ctx.train);
       return outcomeEntry({ id, file: specFile, kind, branch: workBranch }, "done", "verification passed");
     }
@@ -936,6 +940,7 @@ async function processSpec(item) {
     if (!tasksOk) reasonParts.push(`${candidateMeta.unchecked.length} unchecked task(s)`);
     if (run.timedOut) reasonParts.push("agent timed out");
     lastReason = reasonParts.join("; ") || "verification incomplete";
+    log(`${specFile}: attempt ${attempt} failed: ${lastReason}`);
 
     // Keep the candidate as the new base for a retry.
     currentBase = candidate;

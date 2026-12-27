@@ -43,7 +43,7 @@ exact commands, scoped to what this slice can affect:
 ## Verification
 
 ```bash
-cd app && npx tsc --noEmit
-cd app && npx vitest run src/model/example.test.ts
+(cd app && npx tsc --noEmit)
+(cd app && npx vitest run src/model/example.test.ts)
 ```
 ````
