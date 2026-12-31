@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- README: added cover image, terminal demo GIF, "Why Lean Spec Kit" and
+  comparison sections, and a Community section linking GitHub Discussions.
+
 ## [1.3.1] - 2026-12-27
 
 ### Fixed

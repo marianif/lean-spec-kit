@@ -1,5 +1,7 @@
 # Lean Spec Kit
 
+![Lean Spec Kit — docs/ is truth. specs/ is work.](assets/cover.png)
+
 [![Release](https://img.shields.io/github/v/release/marianif/lean-spec-kit)](https://github.com/marianif/lean-spec-kit/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![skills.sh](https://skills.sh/b/marianif/lean-spec-kit)](https://skills.sh/marianif/lean-spec-kit)
@@ -23,6 +25,27 @@ A coding-agent skill that sets up and runs a light spec workflow in any repo:
 
 Extracted from real use building [Lantern](https://github.com/marianif/lantern)
 and Storyroom.
+
+## Why Lean Spec Kit
+
+Most spec frameworks answer "how do I plan a feature?". Lean Spec Kit answers
+the harder question after generation: **what is still true, and who owns that
+fact?**
+
+- **Two layers, not ten phases** — truth (`PRODUCT.md` + `docs/`) and work
+  (`specs/`). A spec is a small vertical slice, not a second copy of the docs.
+- **Designed for coding agents** — an installable skill for OpenCode, Claude
+  Code, Codex, Cursor and 75+ agents via `npx skills`, not a command zoo.
+- **A real closing move** — fold-back puts durable facts back into their owning
+  doc in the same commit; `verified` specs become immutable history.
+- **Mechanical guardrails** — a zero-dependency audit checks index ↔ files,
+  one active spec, frozen history, coverage and links; no LLM needed.
+- **Opt-in autonomy** — Auto queue runs approved agent specs unattended in a
+  trusted CI orchestrator while the base method stays lean.
+- **Small, readable files** — each doc owns one topic, each spec one increment.
+
+See [How it compares](#how-it-compares) for the short version against GitHub
+Spec Kit and heavier SDD toolkits.
 
 ## Install
 
@@ -58,6 +81,8 @@ The skill lives at `skills/lean-spec-kit/` (`SKILL.md` + `templates/` +
 `references/`), the layout understood by the `skills` CLI, GitHub CLI
 `gh skill publish` and the Claude Code plugin marketplace.
 
+![Lean Spec Kit demo: install and audit in the terminal](assets/demo.gif)
+
 ## Use
 
 Just ask in your own words, for example:
@@ -77,6 +102,22 @@ Just ask in your own words, for example:
   `skills/lean-spec-kit/templates/auto-queue/`.
 - "Check the Auto queue setup" — `node skills/lean-spec-kit/scripts/auto-queue-check.mjs <repo>`
   (read-only preflight: wiring, workflow pins, OpenCode denies, queue and GitHub settings).
+
+## How it compares
+
+| | Lean Spec Kit | GitHub Spec Kit | Heavier SDD toolkits |
+|---|---|---|---|
+| Primary artifact | truth docs + small work specs | feature specs + plan + tasks | PRDs, diagrams, gates, boards |
+| Invocation | one skill, plain language | slash commands per phase | CLI and/or hosted app |
+| Recurring rule | one fact, one file; one active spec | template-driven phases | process-heavy |
+| Closing the loop | fold-back into owning docs; frozen truth | spec stays next to code | depends on tool |
+| Audit | zero-dependency `spec-audit.mjs` | manual / tool-specific | platform features |
+| Autonomy | opt-in Auto queue with trusted verifier | not the core focus | varies |
+| Footprint | Markdown + two tiny Node scripts | Markdown + Python CLI | often a service |
+
+Use Lean Spec Kit when you want **fewer documents that stay trustworthy**, not
+a larger process. You can combine it with issue trackers, CI and any coding
+agent.
 
 ## What's in the repo
 
@@ -112,6 +153,10 @@ skills/lean-spec-kit/         the skill (canonical installable folder)
 scripts/
   validate-skill.mjs          checks frontmatter, version, manifests, files
   release-notes.mjs           builds release notes from CHANGELOG for a tag
+assets/
+  cover.png                   README cover
+  demo.gif                    terminal demo (install + audit)
+  logo.png                    project mark
 CHANGELOG.md                  release notes, Keep a Changelog format
 RELEASING.md                  release checklist and SemVer policy
 ```
@@ -127,6 +172,14 @@ RELEASING.md                  release checklist and SemVer policy
 4. Work the single active spec; `Findings` is append-only.
 5. Close: fold durable facts into the owning docs in the same commit, set
    `verified`, update index and coverage. A verified spec is history.
+
+## Community
+
+- Questions, ideas, bug reports and feature requests:
+  [GitHub Discussions](https://github.com/marianif/lean-spec-kit/discussions)
+- Concrete bugs and small fixes: [Issues](https://github.com/marianif/lean-spec-kit/issues)
+- Built something with Lean Spec Kit? Share your repo, docs layout or lesson
+  learned in [Show and tell](https://github.com/marianif/lean-spec-kit/discussions/categories/show-and-tell).
 
 ## Releases
 
